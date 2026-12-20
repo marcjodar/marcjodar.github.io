@@ -153,7 +153,7 @@
       width: 100%;
       aspect-ratio: 4 / 5;
       object-fit: cover;
-      object-position: center top;
+      object-position: center 80%;
       display: block;
       border: 1px solid var(--border);
       background-color: var(--surface);
@@ -203,16 +203,8 @@
       font-weight: 500;
       line-height: 1.15;
       letter-spacing: -0.015em;
-      margin-bottom: 0.35rem;
+      margin-bottom: 1.4rem;
       color: var(--text);
-    }
-
-    .subtitle {
-      font-family: "EB Garamond", Georgia, serif;
-      font-size: 1.18rem;
-      font-style: italic;
-      color: var(--text-secondary);
-      margin-bottom: 1.6rem;
     }
 
     .bio-text {
@@ -315,19 +307,6 @@
       color: var(--text);
       text-decoration: underline;
       text-underline-offset: 2px;
-    }
-
-    /* Footer */
-    footer {
-      margin-top: 4.5rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem;
     }
 
     /* Language switching */
@@ -445,10 +424,6 @@
 
         <div class="bio-col">
           <h1>Marc Jodar-Domínguez</h1>
-          <div class="subtitle">
-            <span data-lang="ca">Doctorand en Sociologia de l'Educació · Universitat Autònoma de Barcelona</span>
-            <span data-lang="en">PhD Candidate in Sociology of Education · Universitat Autònoma de Barcelona</span>
-          </div>
 
           <div class="bio-text block-ca">
             <p>
@@ -506,8 +481,8 @@
         </div>
       </div>
 
-      <div class="pdf-viewer">
-        <iframe id="cv-iframe" src="CV_CA.pdf" title="Curriculum Vitae"></iframe>
+      <div class="pdf-viewer" id="pdf-viewer-box">
+        <iframe id="cv-iframe" src="CV_CA.pdf#view=FitH" title="Curriculum Vitae"></iframe>
       </div>
 
       <div class="cv-note">
@@ -515,11 +490,6 @@
         <span data-lang="en">Direct download: <a href="CV_EN.pdf" download>English</a> · <a href="CV_CA.pdf" download>Català</a></span>
       </div>
     </section>
-
-    <footer>
-      <span>&copy; 2026 Marc Jodar-Domínguez</span>
-      <span>Universitat Autònoma de Barcelona</span>
-    </footer>
   </div>
 
   <script>
@@ -528,6 +498,17 @@
       en: "CV_EN.pdf"
     };
 
+    let currentLang = "ca";
+
+    function loadCV(lang) {
+      const file = CV_FILES[lang] || CV_FILES.ca;
+      const box = document.getElementById("pdf-viewer-box");
+      // Recreem l'iframe per forçar Safari/Chrome a recalcular el zoom a l'amplada real
+      box.innerHTML = `<iframe id="cv-iframe" src="${file}#view=FitH&zoom=page-width" title="Curriculum Vitae"></iframe>`;
+      document.getElementById("cv-download").href = file;
+      document.getElementById("cv-open").href = file;
+    }
+
     function switchTab(tab) {
       document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
       document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
@@ -535,9 +516,14 @@
       document.getElementById("panel-" + tab).classList.add("active");
       const activeBtn = document.querySelector('.nav-btn[data-tab="' + tab + '"]');
       if (activeBtn) activeBtn.classList.add("active");
+
+      if (tab === "cv") {
+        loadCV(currentLang);
+      }
     }
 
     function setLang(lang) {
+      currentLang = lang;
       const isEn = lang === "en";
       document.documentElement.lang = lang;
       document.body.classList.toggle("en", isEn);
@@ -545,10 +531,13 @@
       document.getElementById("lang-ca").classList.toggle("active", !isEn);
       document.getElementById("lang-en").classList.toggle("active", isEn);
 
-      const file = CV_FILES[lang] || CV_FILES.ca;
-      document.getElementById("cv-iframe").src = file;
-      document.getElementById("cv-download").href = file;
-      document.getElementById("cv-open").href = file;
+      if (document.getElementById("panel-cv").classList.contains("active")) {
+        loadCV(lang);
+      } else {
+        const file = CV_FILES[lang] || CV_FILES.ca;
+        document.getElementById("cv-download").href = file;
+        document.getElementById("cv-open").href = file;
+      }
 
       localStorage.setItem("site_lang", lang);
     }
