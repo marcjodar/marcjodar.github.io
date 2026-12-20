@@ -3,25 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Marc Jodar-Domínguez · Sociologia i Educació</title>
+  <title>Marc Jodar-Domínguez</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
   <style>
     :root {
-      --paper: #fbfaf7;
-      --surface: #f3f0e8;
-      --ink: #16202a;
-      --ink-soft: #4b5a69;
-      --ink-muted: #728190;
-      --navy: #14365d;
-      --navy-deep: #0c223b;
-      --rule: rgba(22, 32, 42, 0.12);
-      --rule-strong: rgba(22, 32, 42, 0.28);
-      --accent-soft: rgba(20, 54, 93, 0.08);
+      --bg: #ffffff;
+      --text: #1a1a1a;
+      --text-secondary: #555555;
+      --text-muted: #777777;
+      --border: #e5e5e5;
+      --border-dark: #cccccc;
+      --surface: #fafafa;
     }
 
     * {
@@ -30,117 +27,103 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      background:
-        radial-gradient(circle at 85% 0%, rgba(20, 54, 93, 0.045), transparent 42%),
-        var(--paper);
-      color: var(--ink);
-      line-height: 1.72;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
-      min-height: 100vh;
     }
 
-    .wrap {
-      max-width: 980px;
+    .container {
+      max-width: 900px;
       margin: 0 auto;
-      padding: 2.25rem 1.75rem 4.5rem;
+      padding: 2.5rem 1.5rem 4rem;
     }
 
-    /* Top Bar */
-    .topbar {
+    /* Header & Navigation */
+    header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 1.25rem;
+      align-items: baseline;
       flex-wrap: wrap;
-      padding-bottom: 1.25rem;
-      border-bottom: 1px solid var(--rule);
+      gap: 1rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border);
       margin-bottom: 3rem;
     }
 
-    .brand {
-      font-family: "Newsreader", Georgia, serif;
-      font-size: 1.05rem;
-      letter-spacing: 0.01em;
-      color: var(--ink);
-      text-decoration: none;
+    .site-name {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 1.3rem;
       font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.01em;
     }
 
-    .nav-right {
+    .nav-area {
       display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2rem;
     }
 
-    .tabs {
+    nav {
       display: flex;
-      gap: 0.25rem;
-      flex-wrap: wrap;
+      gap: 1.25rem;
     }
 
-    .tab-btn {
-      position: relative;
+    .nav-btn {
       background: none;
       border: none;
+      border-bottom: 1.5px solid transparent;
       font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--ink-muted);
-      padding: 0.45rem 0.75rem;
+      font-size: 0.92rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      padding: 0.2rem 0;
       cursor: pointer;
-      transition: color 0.2s ease;
+      transition: color 0.15s ease, border-color 0.15s ease;
     }
 
-    .tab-btn:hover {
-      color: var(--ink);
+    .nav-btn:hover {
+      color: var(--text);
     }
 
-    .tab-btn.active {
-      color: var(--navy);
+    .nav-btn.active {
+      color: var(--text);
       font-weight: 600;
+      border-bottom-color: var(--text);
     }
 
-    .tab-btn.active::after {
-      content: "";
-      position: absolute;
-      left: 0.75rem;
-      right: 0.75rem;
-      bottom: -1.3rem;
-      height: 2px;
-      background: var(--navy);
-    }
-
-    .lang-pill {
-      display: inline-flex;
-      border: 1px solid var(--rule-strong);
-      border-radius: 999px;
-      padding: 2px;
-      background: var(--surface);
+    .lang-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
     }
 
     .lang-btn {
+      background: none;
       border: none;
-      background: transparent;
-      color: var(--ink-soft);
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      padding: 0.28rem 0.65rem;
-      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--text-muted);
       cursor: pointer;
-      transition: all 0.2s ease;
+      padding: 0.1rem;
+      transition: color 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--text);
     }
 
     .lang-btn.active {
-      background: var(--navy);
-      color: #fff;
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     /* Panels */
@@ -150,334 +133,204 @@
 
     .panel.active {
       display: block;
-      animation: rise 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @keyframes rise {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* Hero / Portada */
-    .hero {
+    /* About Section */
+    .about-layout {
       display: grid;
-      grid-template-columns: 240px 1fr;
+      grid-template-columns: 230px 1fr;
       gap: 3rem;
       align-items: start;
-      margin-bottom: 3.5rem;
     }
 
-    .portrait-frame {
-      position: relative;
+    .photo-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
-    .portrait-frame::before {
-      content: "";
-      position: absolute;
-      inset: 10px -10px -10px 10px;
-      border: 1px solid var(--rule-strong);
-      border-radius: 2px;
-      z-index: 0;
-    }
-
-    .portrait {
-      position: relative;
-      z-index: 1;
+    .profile-photo {
       width: 100%;
       aspect-ratio: 4 / 5;
       object-fit: cover;
       object-position: center top;
-      border-radius: 2px;
       display: block;
-      background: var(--surface);
-      border: 1px solid var(--rule);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
     }
 
-    .eyebrow {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--navy);
-      font-weight: 600;
-      margin-bottom: 0.55rem;
-    }
-
-    h1 {
-      font-family: "Newsreader", Georgia, serif;
-      font-size: clamp(2.2rem, 4vw, 3rem);
-      font-weight: 500;
-      line-height: 1.12;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.7rem;
-    }
-
-    .affiliation {
-      font-family: "Newsreader", Georgia, serif;
-      font-style: italic;
-      font-size: 1.12rem;
-      color: var(--ink-soft);
-      margin-bottom: 1.35rem;
-    }
-
-    .bio {
-      font-size: 0.96rem;
-      color: var(--ink);
-      max-width: 62ch;
-    }
-
-    .bio p {
-      margin-bottom: 0.95rem;
-    }
-
-    .bio p:last-child {
-      margin-bottom: 0;
-    }
-
-    /* Icon links row */
-    .icon-links {
+    .social-icons {
       display: flex;
-      flex-wrap: wrap;
+      justify-content: center;
       align-items: center;
-      gap: 1.05rem;
-      margin-top: 1.45rem;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 1.15rem;
+      width: 100%;
     }
 
-    .icon-links a {
+    .social-icons a {
+      color: var(--text-secondary);
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--ink-soft);
-      text-decoration: none;
-      transition: color 0.2s ease, transform 0.2s ease;
+      transition: color 0.15s ease;
     }
 
-    .icon-links a:hover {
-      color: var(--navy);
-      transform: translateY(-2px);
+    .social-icons a:hover {
+      color: var(--text);
     }
 
-    .icon-links svg {
-      width: 23px;
-      height: 23px;
+    .social-icons svg {
+      width: 19px;
+      height: 19px;
       fill: currentColor;
       display: block;
     }
 
-    .icon-links .cv-icon {
+    .social-icons .cv-icon {
       font-family: "Inter", sans-serif;
-      font-size: 1.1rem;
+      font-size: 0.88rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1;
     }
 
-    /* Editorial Sections */
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 1rem;
-      border-bottom: 1px solid var(--rule-strong);
-      padding-bottom: 0.65rem;
-      margin-bottom: 1.75rem;
-    }
-
-    h2 {
-      font-family: "Newsreader", Georgia, serif;
-      font-size: 1.65rem;
+    .bio-col h1 {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 2.35rem;
       font-weight: 500;
-      letter-spacing: -0.01em;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      margin-bottom: 0.35rem;
+      color: var(--text);
     }
 
-    .section-note {
-      font-size: 0.84rem;
-      color: var(--ink-muted);
+    .subtitle {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 1.18rem;
+      font-style: italic;
+      color: var(--text-secondary);
+      margin-bottom: 1.6rem;
     }
 
-    .topics-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 1rem;
+    .bio-text {
+      font-size: 0.96rem;
+      color: #2b2b2b;
+      max-width: 60ch;
     }
 
-    .topic-card {
-      background: var(--surface);
-      border: 1px solid var(--rule);
-      padding: 1.1rem 1.25rem;
-      border-radius: 2px;
+    .bio-text p {
+      margin-bottom: 1.05rem;
     }
 
-    .topic-card strong {
-      display: block;
-      font-size: 0.9rem;
-      color: var(--navy);
-      margin-bottom: 0.25rem;
+    .bio-text p:last-child {
+      margin-bottom: 0;
     }
 
-    .topic-card span {
-      font-size: 0.86rem;
-      color: var(--ink-soft);
-    }
-
-    /* Entries */
-    .entry {
-      padding: 1.35rem 0;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .entry:last-child {
-      border-bottom: none;
-    }
-
-    .entry-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .entry-title {
-      font-family: "Newsreader", Georgia, serif;
-      font-size: 1.25rem;
-      font-weight: 500;
-      line-height: 1.35;
-      max-width: 58ch;
-    }
-
-    .tag {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--navy);
-      background: var(--accent-soft);
-      border: 1px solid rgba(20, 54, 93, 0.2);
-      padding: 0.22rem 0.6rem;
-      border-radius: 2px;
-      white-space: nowrap;
-    }
-
-    .entry-meta {
-      font-size: 0.88rem;
-      color: var(--ink-muted);
-      margin-top: 0.35rem;
-    }
-
-    /* CV Viewer */
-    .cv-toolbar {
+    /* CV Section */
+    .cv-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 1rem;
-      background: var(--surface);
-      border: 1px solid var(--rule);
-      padding: 1rem 1.25rem;
-      border-radius: 2px;
+      padding-bottom: 1.25rem;
       margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
     }
 
-    .cv-actions {
+    .cv-top h2 {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .cv-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+    }
+
+    .cv-buttons {
       display: flex;
+      gap: 0.65rem;
       flex-wrap: wrap;
-      gap: 0.6rem;
     }
 
-    .cv-file-label {
-      font-size: 0.9rem;
-      color: var(--ink-soft);
-    }
-
-    .cv-file-label strong {
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: var(--navy);
-      color: #fff;
-      text-decoration: none;
-      font-size: 0.88rem;
+    .btn {
+      display: inline-block;
+      font-size: 0.86rem;
       font-weight: 500;
-      padding: 0.62rem 1.15rem;
-      border-radius: 2px;
-      transition: background 0.2s ease;
-    }
-
-    .btn-primary:hover {
-      background: var(--navy-deep);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: #fff;
-      color: var(--navy);
-      border: 1px solid var(--rule-strong);
       text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-      padding: 0.6rem 1.05rem;
-      border-radius: 2px;
-      transition: background 0.2s ease;
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--text);
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    .btn-secondary:hover {
-      background: var(--surface);
+    .btn-dark {
+      background-color: var(--text);
+      color: #ffffff;
     }
 
-    .pdf-frame {
+    .btn-dark:hover {
+      background-color: #333333;
+      border-color: #333333;
+    }
+
+    .btn-light {
+      background-color: #ffffff;
+      color: var(--text);
+      border-color: var(--border-dark);
+    }
+
+    .btn-light:hover {
+      border-color: var(--text);
+    }
+
+    .pdf-viewer {
       width: 100%;
-      height: 840px;
-      border: 1px solid var(--rule-strong);
-      border-radius: 2px;
-      background: #fff;
-      overflow: hidden;
+      height: 860px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
     }
 
-    .pdf-frame iframe {
+    .pdf-viewer iframe {
       width: 100%;
       height: 100%;
       border: none;
       display: block;
     }
 
-    .fallback {
-      margin-top: 0.7rem;
+    .cv-note {
+      margin-top: 0.8rem;
       font-size: 0.84rem;
-      color: var(--ink-muted);
+      color: var(--text-muted);
       text-align: right;
     }
 
-    .fallback a {
-      color: var(--navy);
+    .cv-note a {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 2px;
     }
 
     /* Footer */
     footer {
       margin-top: 4.5rem;
-      padding-top: 1.35rem;
-      border-top: 1px solid var(--rule);
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-muted);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      font-size: 0.82rem;
-      color: var(--ink-muted);
+      gap: 0.5rem;
     }
 
-    /* Bilingual switching */
+    /* Language switching */
     [data-lang="en"] {
       display: none;
     }
@@ -488,10 +341,6 @@
 
     body.en [data-lang="en"] {
       display: inline;
-    }
-
-    body.en .block-en {
-      display: block;
     }
 
     .block-ca {
@@ -506,101 +355,60 @@
       display: none;
     }
 
-    @media (max-width: 780px) {
-      .hero {
+    body.en .block-en {
+      display: block;
+    }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      .about-layout {
         grid-template-columns: 1fr;
         gap: 2rem;
       }
-      .portrait-frame {
-        max-width: 240px;
+
+      .photo-col {
+        max-width: 220px;
       }
-      .tab-btn.active::after {
-        bottom: -0.45rem;
+
+      .bio-col h1 {
+        font-size: 2rem;
       }
-      .pdf-frame {
-        height: 560px;
+
+      .pdf-viewer {
+        height: 540px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="topbar">
-      <a href="#top" class="brand" onclick="switchTab('about'); return false;">Marc Jodar-Domínguez</a>
+  <div class="container">
+    <header>
+      <a href="#about" class="site-name" onclick="switchTab('about'); return false;">Marc Jodar-Domínguez</a>
 
-      <div class="nav-right">
-        <nav class="tabs" role="tablist">
-          <button type="button" class="tab-btn active" data-tab="about" onclick="switchTab('about')">
+      <div class="nav-area">
+        <nav aria-label="Navegació principal">
+          <button type="button" class="nav-btn active" data-tab="about" onclick="switchTab('about')">
             <span data-lang="ca">Sobre mi</span>
             <span data-lang="en">About</span>
           </button>
-          <button type="button" class="tab-btn" data-tab="cv" onclick="switchTab('cv')">CV</button>
-          <button type="button" class="tab-btn" data-tab="research" onclick="switchTab('research')">
-            <span data-lang="ca">Recerca</span>
-            <span data-lang="en">Research</span>
-          </button>
-          <button type="button" class="tab-btn" data-tab="teaching" onclick="switchTab('teaching')">
-            <span data-lang="ca">Docència</span>
-            <span data-lang="en">Teaching</span>
-          </button>
+          <button type="button" class="nav-btn" data-tab="cv" onclick="switchTab('cv')">CV</button>
         </nav>
 
-        <div class="lang-pill" aria-label="Language switcher">
+        <div class="lang-toggle" aria-label="Selector d'idioma">
           <button type="button" class="lang-btn active" id="lang-ca" onclick="setLang('ca')">CA</button>
+          <span>/</span>
           <button type="button" class="lang-btn" id="lang-en" onclick="setLang('en')">EN</button>
         </div>
       </div>
     </header>
 
-    <!-- PORTADA / ABOUT -->
+    <!-- SOBRE MI / ABOUT -->
     <main id="panel-about" class="panel active">
-      <section class="hero">
-        <div class="portrait-frame">
-          <img src="Foto_perfil_Marc_Jodar.jpg" alt="Marc Jodar-Domínguez" class="portrait" />
-        </div>
+      <div class="about-layout">
+        <div class="photo-col">
+          <img src="Foto_perfil_Marc_Jodar.jpg" alt="Marc Jodar-Domínguez" class="profile-photo" />
 
-        <div>
-          <div class="eyebrow">
-            <span data-lang="ca">Sociologia de l'Educació · Mètodes Quantitatius</span>
-            <span data-lang="en">Sociology of Education · Quantitative Methods</span>
-          </div>
-          <h1>Marc Jodar-Domínguez</h1>
-          <div class="affiliation">
-            <span data-lang="ca">Doctorand · GEPS, Universitat Autònoma de Barcelona</span>
-            <span data-lang="en">PhD Candidate · GEPS, Universitat Autònoma de Barcelona</span>
-          </div>
-
-          <div class="bio block-ca">
-            <p>
-              Sóc Marc Jodar-Domínguez, estudiant de segon any de doctorat en Sociologia de l'Educació a la Universitat Autònoma de Barcelona des de juliol de 2025. La meva tesi analitza l'efecte de la composició escolar i la segregació en la resiliència acadèmica de l'alumnat d'origen immigrant als sistemes educatius de la Unió Europea. Els meus directors de tesi són el catedràtic Xavier Bonal i la professora Sheila González.
-            </p>
-            <p>
-              Més enllà de les desigualtats educatives, els meus interessos de recerca inclouen els estudis comparats en educació, l'economia política de l'educació i la mobilitat social.
-            </p>
-            <p>
-              Em vaig graduar en Ciències Polítiques i de l'Administració a la Universitat Pompeu Fabra (2023) i vaig cursar el Màster en Ciències Socials a l'Institut Carlos III–Juan March (2025). Al llarg de la meva trajectòria acadèmica m'he especialitzat en recerca quantitativa en ciències socials, treballant amb avaluacions a gran escala, proves regionals d'avaluació i dades electorals i sociodemogràfiques.
-            </p>
-            <p>
-              Anteriorment, vaig treballar com a assistent de recerca a Yale University, a l'Institut Carlos III–Juan Linz i a l'Institut d'Estudis de l'Autogovern de la Generalitat de Catalunya. També he participat en diverses iniciatives educatives sense ànim de lucre a Catalunya.
-            </p>
-          </div>
-
-          <div class="bio block-en">
-            <p>
-              I am Marc Jodar-Domínguez, a second-year PhD student in Sociology of Education at the Universitat Autònoma de Barcelona since July 2025. My thesis aims to examine the effect of school composition and segregation on academic resilience among immigrants across European Union education systems. My supervisors are Professor Xavier Bonal and Lecturer Sheila González.
-            </p>
-            <p>
-              Beyond educational inequalities, my research interests also include comparative educational studies, political economy of education and social mobility.
-            </p>
-            <p>
-              I acquired my Bachelor’s degree in Political Science and Administration from Pompeu Fabra University (2023) and an M.A. in Social Sciences from the Instituto Carlos III–Juan March (2025). During my academic trajectory, I have become familiar with quantitative studies within social sciences, I have been working with large-scale assessments, regional test assessments and electoral and sociodemographic data.
-            </p>
-            <p>
-              Previously, I worked as a research assistant at Yale University, Carlos III- Juan Linz Institute and the Institute of Self-Government of the Catalan Government. I have also been involved in several educational non-profit initiatives in Catalonia.
-            </p>
-          </div>
-
-          <div class="icon-links" aria-label="Enllaços acadèmics i xarxes">
+          <div class="social-icons" aria-label="Enllaços acadèmics i xarxes">
             <a href="mailto:mjodardominguez@gmail.com" title="Email" aria-label="Email">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13zm2.1-.5 7.9 5.9L19.9 5H4.1zm15.9 2.2-7.4 5.5a1 1 0 0 1-1.2 0L4 7.2v11.3c0 .3.2.5.5.5h15c.3 0 .5-.2.5-.5V7.2z"/>
@@ -634,178 +442,99 @@
             </a>
           </div>
         </div>
-      </section>
 
-      <section>
-        <div class="section-head">
-          <h2>
-            <span data-lang="ca">Eixos de recerca i trajectòria</span>
-            <span data-lang="en">Research Themes &amp; Trajectory</span>
-          </h2>
-          <span class="section-note">UAB · UC3M · UPF</span>
-        </div>
+        <div class="bio-col">
+          <h1>Marc Jodar-Domínguez</h1>
+          <div class="subtitle">
+            <span data-lang="ca">Doctorand en Sociologia de l'Educació · Universitat Autònoma de Barcelona</span>
+            <span data-lang="en">PhD Candidate in Sociology of Education · Universitat Autònoma de Barcelona</span>
+          </div>
 
-        <div class="topics-grid">
-          <div class="topic-card">
-            <strong class="block-ca">Formació</strong>
-            <strong class="block-en">Education</strong>
-            <span class="block-ca">Doctorat en Sociologia (UAB, previst 2029), Màster en Ciències Socials (UC3M) i Grau en Ciències Polítiques (UPF).</span>
-            <span class="block-en">PhD in Sociology (UAB, exp. 2029), MA in Social Sciences (UC3M), BA in Political Science (UPF).</span>
+          <div class="bio-text block-ca">
+            <p>
+              Sóc Marc Jodar-Domínguez, estudiant de segon any de doctorat en Sociologia de l'Educació a la Universitat Autònoma de Barcelona des de juliol de 2025. La meva tesi analitza l'efecte de la composició escolar i la segregació en la resiliència acadèmica de l'alumnat d'origen immigrant als sistemes educatius de la Unió Europea. Els meus directors de tesi són el catedràtic Xavier Bonal i la professora Sheila González.
+            </p>
+            <p>
+              Més enllà de les desigualtats educatives, els meus interessos de recerca inclouen els estudis comparats en educació, l'economia política de l'educació i la mobilitat social.
+            </p>
+            <p>
+              Em vaig graduar en Ciències Polítiques i de l'Administració a la Universitat Pompeu Fabra (2023) i vaig cursar el Màster en Ciències Socials a l'Institut Carlos III–Juan March (2025). Al llarg de la meva trajectòria acadèmica m'he especialitzat en recerca quantitativa en ciències socials, treballant amb avaluacions a gran escala, proves regionals d'avaluació i dades electorals i sociodemogràfiques.
+            </p>
+            <p>
+              Anteriorment, vaig treballar com a assistent de recerca a Yale University, a l'Institut Carlos III–Juan Linz i a l'Institut d'Estudis de l'Autogovern de la Generalitat de Catalunya. També he participat en diverses iniciatives educatives sense ànim de lucre a Catalunya.
+            </p>
           </div>
-          <div class="topic-card">
-            <strong class="block-ca">Recerca prèvia</strong>
-            <strong class="block-en">Prior Research</strong>
-            <span class="block-ca">Assistències de recerca a l'Institut Juan Linz (UC3M), Yale University i IEA (Generalitat de Catalunya).</span>
-            <span class="block-en">Research assistantships at Juan Linz Institute (UC3M), Yale University, and IEA (Government of Catalonia).</span>
-          </div>
-          <div class="topic-card">
-            <strong class="block-ca">Beques i idiomes</strong>
-            <strong class="block-en">Fellowships &amp; Languages</strong>
-            <span class="block-ca">Beca PIP Joan Oró (2025–2029). Català i castellà (nadius), anglès (C1).</span>
-            <span class="block-en">PIP Joan Oró Fellowship (2025–2029). Catalan &amp; Spanish (native), English (C1).</span>
+
+          <div class="bio-text block-en">
+            <p>
+              I am Marc Jodar-Domínguez, a second-year PhD student in Sociology of Education at the Universitat Autònoma de Barcelona since July 2025. My thesis aims to examine the effect of school composition and segregation on academic resilience among immigrants across European Union education systems. My supervisors are Professor Xavier Bonal and Lecturer Sheila González.
+            </p>
+            <p>
+              Beyond educational inequalities, my research interests also include comparative educational studies, political economy of education and social mobility.
+            </p>
+            <p>
+              I acquired my Bachelor’s degree in Political Science and Administration from Pompeu Fabra University (2023) and an M.A. in Social Sciences from the Instituto Carlos III–Juan March (2025). During my academic trajectory, I have become familiar with quantitative studies within social sciences, I have been working with large-scale assessments, regional test assessments and electoral and sociodemographic data.
+            </p>
+            <p>
+              Previously, I worked as a research assistant at Yale University, Carlos III–Juan Linz Institute and the Institute of Self-Government of the Catalan Government. I have also been involved in several educational non-profit initiatives in Catalonia.
+            </p>
           </div>
         </div>
-      </section>
+      </div>
     </main>
 
     <!-- CV -->
     <section id="panel-cv" class="panel">
-      <div class="section-head">
-        <h2>Curriculum Vitae</h2>
-        <span class="section-note">
-          <span data-lang="ca">Darrera actualització: desembre de 2026</span>
-          <span data-lang="en">Last updated: December 2026</span>
-        </span>
-      </div>
-
-      <div class="cv-toolbar">
-        <div class="cv-file-label">
-          <span data-lang="ca">Document exposat: <strong>Català</strong></span>
-          <span data-lang="en">Displayed document: <strong>English</strong></span>
+      <div class="cv-top">
+        <div>
+          <h2>Curriculum Vitae</h2>
+          <div class="cv-meta">
+            <span data-lang="ca">Darrera actualització: desembre de 2026</span>
+            <span data-lang="en">Last updated: December 2026</span>
+          </div>
         </div>
-        <div class="cv-actions">
-          <a id="cv-open" href="Marc_Jodar_CV__Catal%C3%A0_.pdf" target="_blank" rel="noopener" class="btn-secondary">
+
+        <div class="cv-buttons">
+          <a id="cv-open" href="CV_CA.pdf" target="_blank" rel="noopener" class="btn btn-light">
             <span data-lang="ca">Obre PDF</span>
             <span data-lang="en">Open PDF</span>
           </a>
-          <a id="cv-download" href="Marc_Jodar_CV__Catal%C3%A0_.pdf" download class="btn-primary">
-            <span data-lang="ca">Descarrega el PDF</span>
+          <a id="cv-download" href="CV_CA.pdf" download class="btn btn-dark">
+            <span data-lang="ca">Descarrega PDF</span>
             <span data-lang="en">Download PDF</span>
           </a>
         </div>
       </div>
 
-      <div class="pdf-frame">
-        <iframe id="cv-iframe" src="Marc_Jodar_CV__Catal%C3%A0_.pdf" title="Curriculum Vitae"></iframe>
+      <div class="pdf-viewer">
+        <iframe id="cv-iframe" src="CV_CA.pdf" title="Curriculum Vitae"></iframe>
       </div>
 
-      <div class="fallback">
-        <span data-lang="ca">També pots descarregar directament: <a href="Marc_Jodar_CV__Catal%C3%A0_.pdf" download>CV (CA)</a> · <a href="Marc_Jodar_Dom%C3%ADnguez_CV.pdf" download>CV (EN)</a>.</span>
-        <span data-lang="en">Direct downloads: <a href="Marc_Jodar_Dom%C3%ADnguez_CV.pdf" download>CV (EN)</a> · <a href="Marc_Jodar_CV__Catal%C3%A0_.pdf" download>CV (CA)</a>.</span>
+      <div class="cv-note">
+        <span data-lang="ca">Descàrrega directa: <a href="CV_CA.pdf" download>Català</a> · <a href="CV_EN.pdf" download>English</a></span>
+        <span data-lang="en">Direct download: <a href="CV_EN.pdf" download>English</a> · <a href="CV_CA.pdf" download>Català</a></span>
       </div>
-    </section>
-
-    <!-- RESEARCH -->
-    <section id="panel-research" class="panel">
-      <div class="section-head">
-        <h2>
-          <span data-lang="ca">Publicacions i working papers</span>
-          <span data-lang="en">Articles &amp; Working Papers</span>
-        </h2>
-        <span class="section-note">2024–2026</span>
-      </div>
-
-      <article class="entry">
-        <div class="entry-top">
-          <div class="entry-title">
-            «A Case of Top-Down Intergovernmentalism? The Spanish Bilateral Cooperation Commissions»
-          </div>
-          <span class="tag">Article · Q1</span>
-        </div>
-        <div class="entry-meta">
-          Sanjaume-Calvet, M., Grau Creus, M., Torres, P., Barbet-Porta, B. i Jodar, M. (2024) · <em>South European Society and Politics</em>, 29(3), 355–384 · doi: 10.1080/13608746.2025.2470555
-        </div>
-      </article>
-
-      <article class="entry">
-        <div class="entry-top">
-          <div class="entry-title">
-            School Composition, Migration Background and Academic Resilience: Evidence from European Union Education Systems
-          </div>
-          <span class="tag">
-            <span data-lang="ca">Working paper</span>
-            <span data-lang="en">Working Paper</span>
-          </span>
-        </div>
-        <div class="entry-meta block-ca">Anàlisi comparada sobre la resiliència acadèmica de l'alumnat d'origen immigrant en 18 sistemes educatius de la UE (PISA 2022).</div>
-        <div class="entry-meta block-en">Comparative analysis of immigrant-origin students' academic resilience across 18 EU education systems (PISA 2022).</div>
-      </article>
-
-      <article class="entry">
-        <div class="entry-top">
-          <div class="entry-title">
-            Hope for a Social Elevator? Students' Perceptions of Social Mobility by Migration Background
-          </div>
-          <span class="tag">
-            <span data-lang="ca">En preparació</span>
-            <span data-lang="en">In Progress</span>
-          </span>
-        </div>
-        <div class="entry-meta block-ca">Amb Tommaso Agasisti · Presentat a ESA (Varsòvia, ag. 2026) i GLOBED 10è aniversari (UAB, oct. 2026).</div>
-        <div class="entry-meta block-en">With Tommaso Agasisti · Presented at ESA (Warsaw, Aug. 2026) and GLOBED 10th Anniversary (UAB, Oct. 2026).</div>
-      </article>
-    </section>
-
-    <!-- TEACHING -->
-    <section id="panel-teaching" class="panel">
-      <div class="section-head">
-        <h2>
-          <span data-lang="ca">Docència</span>
-          <span data-lang="en">Teaching</span>
-        </h2>
-        <span class="section-note">UAB · RStudio</span>
-      </div>
-
-      <article class="entry">
-        <div class="entry-top">
-          <div class="entry-title block-ca">Mètodes de recerca quantitativa en criminologia</div>
-          <div class="entry-title block-en">Quantitative Research Methods in Criminology</div>
-          <span class="tag">6 ECTS</span>
-        </div>
-        <div class="entry-meta block-ca">Docent de seminaris (RStudio) · Grau en Criminologia, 2n curs · Set. 2026 – des. 2026</div>
-        <div class="entry-meta block-en">Seminar Instructor (RStudio) · BA Criminology, 2nd year · Sept. 2026 – Dec. 2026</div>
-      </article>
-
-      <article class="entry">
-        <div class="entry-top">
-          <div class="entry-title block-ca">Anàlisi de dades</div>
-          <div class="entry-title block-en">Data Analysis</div>
-          <span class="tag">6 ECTS</span>
-        </div>
-        <div class="entry-meta block-ca">Docent de seminaris (RStudio) · Grau en Criminologia, 2n curs · Febr. 2026 – maig 2026</div>
-        <div class="entry-meta block-en">Seminar Instructor (RStudio) · BA Criminology, 2nd year · Feb. 2026 – May 2026</div>
-      </article>
     </section>
 
     <footer>
-      <span>Marc Jodar-Domínguez</span>
-      <span>GitHub Pages · <span data-lang="ca">Català / Anglès</span><span data-lang="en">Catalan / English</span></span>
+      <span>&copy; 2026 Marc Jodar-Domínguez</span>
+      <span>Universitat Autònoma de Barcelona</span>
     </footer>
   </div>
 
   <script>
-    const CV_BY_LANG = {
-      ca: "Marc_Jodar_CV__Catal%C3%A0_.pdf",
-      en: "Marc_Jodar_Dom%C3%ADnguez_CV.pdf"
+    const CV_FILES = {
+      ca: "CV_CA.pdf",
+      en: "CV_EN.pdf"
     };
 
     function switchTab(tab) {
       document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
 
       document.getElementById("panel-" + tab).classList.add("active");
-      const btn = document.querySelector('.tab-btn[data-tab="' + tab + '"]');
-      if (btn) btn.classList.add("active");
+      const activeBtn = document.querySelector('.nav-btn[data-tab="' + tab + '"]');
+      if (activeBtn) activeBtn.classList.add("active");
     }
 
     function setLang(lang) {
@@ -816,7 +545,7 @@
       document.getElementById("lang-ca").classList.toggle("active", !isEn);
       document.getElementById("lang-en").classList.toggle("active", isEn);
 
-      const file = CV_BY_LANG[lang] || CV_BY_LANG.ca;
+      const file = CV_FILES[lang] || CV_FILES.ca;
       document.getElementById("cv-iframe").src = file;
       document.getElementById("cv-download").href = file;
       document.getElementById("cv-open").href = file;
@@ -824,9 +553,9 @@
       localStorage.setItem("site_lang", lang);
     }
 
-    const saved = localStorage.getItem("site_lang");
-    if (saved === "en" || saved === "ca") {
-      setLang(saved);
+    const savedLang = localStorage.getItem("site_lang");
+    if (savedLang === "en" || savedLang === "ca") {
+      setLang(savedLang);
     }
   </script>
 </body>
