@@ -531,7 +531,6 @@
     function loadCV(lang) {
       const file = CV_FILES[lang] || CV_FILES.ca;
       const box = document.getElementById("pdf-viewer-box");
-      // Recreem l'iframe per forçar Safari/Chrome a recalcular el zoom a l'amplada real
       box.innerHTML = `<iframe id="cv-iframe" src="${file}#view=FitH&zoom=page-width" title="Curriculum Vitae"></iframe>`;
       document.getElementById("cv-download").href = file;
       document.getElementById("cv-open").href = file;
